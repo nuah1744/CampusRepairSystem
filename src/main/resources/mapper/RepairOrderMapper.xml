@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.repair.mapper.RepairOrderMapper">
+
+    <insert id="addOrder" parameterType="com.repair.entity.RepairOrder">
+        INSERT INTO repair_order(sno,building_name,fault_type,fault_desc,fault_position,repair_result)
+        VALUES (#{sno},#{buildingName},#{faultType},#{faultDesc},#{faultPosition},'待处理')
+    </insert>
+
+
+    <select id="getMyOrder" parameterType="String" resultType="com.repair.entity.RepairOrder">
+        SELECT
+        id,
+        sno,
+        building_name as buildingName,
+        fault_type as faultType,
+        fault_desc as faultDesc,
+        fault_position as faultPosition,
+        repair_result as repairResult,
+        repair_content as repairContent,
+        create_time as createTime,
+        update_time as updateTime
+        FROM repair_order
+        WHERE sno=#{sno}
+        ORDER BY create_time DESC
+    </select>
+
+
+    <select id="getWaitHandle" resultType="com.repair.entity.RepairOrder">
+        SELECT
+        id,
+        sno,
+        building_name as buildingName,
+        fault_type as faultType,
+        fault_desc as faultDesc,
+        fault_position as faultPosition,
+        repair_result as repairResult,
+        repair_content as repairContent,
+        create_time as createTime,
+        update_time as updateTime
+        FROM repair_order
+        WHERE repair_result='待处理'
+        ORDER BY create_time DESC
+    </select>
+
+
+    <select id="getAllOrder" resultType="com.repair.entity.RepairOrder">
+        SELECT
+        id,
+        sno,
+        building_name as buildingName,
+        fault_type as faultType,
+        fault_desc as faultDesc,
+        fault_position as faultPosition,
+        repair_result as repairResult,
+        repair_content as repairContent,
+        create_time as createTime,
+        update_time as updateTime
+        FROM repair_order
+        ORDER BY create_time DESC
+    </select>
+
+
+    <select id="getOrderById" parameterType="Integer" resultType="com.repair.entity.RepairOrder">
+        SELECT
+        id,
+        sno,
+        building_name as buildingName,
+        fault_type as faultType,
+        fault_desc as faultDesc,
+        fault_position as faultPosition,
+        repair_result as repairResult,
+        repair_content as repairContent,
+        create_time as createTime,
+        update_time as updateTime
+        FROM repair_order
+        WHERE id=#{id}
+    </select>
+
+
+    <update id="updateOrder" parameterType="com.repair.entity.RepairOrder">
+        UPDATE repair_order
+        SET repair_result='已维修',repair_content=#{repairContent}
+        WHERE id=#{id}
+    </update>
+
+
+    <update id="finishOrder" parameterType="Integer">
+        UPDATE repair_order
+        SET repair_result='已完成'
+        WHERE id=#{id}
+    </update>
+</mapper>

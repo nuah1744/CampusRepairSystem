@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.repair.mapper.UserMapper">
+    <select id="login" parameterType="String" resultType="com.repair.entity.User">
+        SELECT sno,name,password,role,status FROM user WHERE sno=#{sno}
+    </select>
+    <insert id="register" parameterType="com.repair.entity.User">
+        INSERT INTO user(sno,name,password,role,status) VALUES (#{sno},#{name},#{password},#{role},1)
+    </insert>
+    <update id="updatePwd" parameterType="com.repair.entity.User">
+        UPDATE user SET password=#{password} WHERE sno=#{sno}
+    </update>
+    <select id="getAllUser" resultType="com.repair.entity.User">
+        SELECT sno,name,password,role,status FROM user
+    </select>
+    <insert id="addUser" parameterType="com.repair.entity.User">
+        INSERT INTO user(sno,name,password,role,status) VALUES (#{sno},#{name},#{password},#{role},1)
+    </insert>
+    <delete id="deleteUser" parameterType="String">
+        DELETE FROM user WHERE sno=#{sno}
+    </delete>
+    <update id="resetPwd" parameterType="com.repair.entity.User">
+        UPDATE user SET password=#{password} WHERE sno=#{sno}
+    </update>
+</mapper>

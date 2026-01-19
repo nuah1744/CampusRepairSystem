@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>校园报修系统-登录</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box" style="width:500px;">
+    <div class="title">校园报修系统 - 用户登录</div>
+    <form th:action="@{/login}" method="post">
+        <div class="form-item">
+            <label>登录账号：</label>
+            <input type="text" name="account" required placeholder="请输入账号">
+        </div>
+        <div class="form-item">
+            <label>登录密码：</label>
+            <input type="password" name="password" required placeholder="请输入密码">
+        </div>
+        <div class="form-item">
+            <label>用户角色：</label>
+            <select name="role" required>
+                <option value="student">学生</option>
+                <option value="teacher">教职工</option>
+                <option value="repairman">维修人员</option>
+                <option value="admin">系统管理员</option>
+            </select>
+        </div>
+        <div class="form-item" style="text-align: center;">
+            <button type="submit" class="btn">立即登录</button>
+        </div>
+        <div class="tip" th:text="${msg}"></div>
+    </form>
+    <div class="nav">
+        <a th:href="@{/register}">点击注册新用户</a>
+    </div>
+</div>
+</body>
+</html>

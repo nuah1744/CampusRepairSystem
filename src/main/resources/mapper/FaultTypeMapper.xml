@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.repair.mapper.FaultTypeMapper">
+    <select id="getAllFaultType" resultType="com.repair.entity.FaultType">
+        SELECT id,type_name as typeName FROM fault_type
+    </select>
+    <insert id="addFaultType" parameterType="com.repair.entity.FaultType">
+        INSERT INTO fault_type(type_name) VALUES (#{typeName})
+    </insert>
+    <delete id="deleteFaultType" parameterType="Integer">
+        DELETE FROM fault_type WHERE id=#{id}
+    </delete>
+</mapper>

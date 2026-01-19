@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.repair.mapper.RepairmanMapper">
+
+    <select id="login" parameterType="String" resultType="com.repair.entity.Repairman">
+        SELECT work_id as workId,name,password,status FROM repairman WHERE work_id=#{workId}
+    </select>
+
+
+    <select id="getAllRepairman" resultType="com.repair.entity.Repairman">
+        SELECT work_id as workId,name,password,status FROM repairman
+    </select>
+
+
+    <insert id="addRepairman" parameterType="com.repair.entity.Repairman">
+        INSERT INTO repairman(work_id,name,password,status) VALUES (#{workId},#{name},#{password},1)
+    </insert>
+
+
+    <delete id="deleteRepairman" parameterType="String">
+        DELETE FROM repairman WHERE work_id=#{workId}
+    </delete>
+
+
+    <update id="resetPwd" parameterType="com.repair.entity.Repairman">
+        UPDATE repairman SET password=#{password} WHERE work_id=#{workId}
+    </update>
+</mapper>

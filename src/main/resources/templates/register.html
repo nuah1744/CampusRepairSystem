@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户注册</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box" style="width:500px;">
+    <div class="title">用户注册</div>
+    <form th:action="@{/register}" method="post">
+        <div class="form-item">
+            <label>注册账号：</label>
+            <input type="text" name="sno" required placeholder="请输入账号">
+        </div>
+        <div class="form-item">
+            <label>用户姓名：</label>
+            <input type="text" name="name" required placeholder="请输入姓名">
+        </div>
+        <div class="form-item">
+            <label>登录密码：</label>
+            <input type="password" name="password" required placeholder="请输入密码">
+        </div>
+        <div class="form-item">
+            <label>用户角色：</label>
+            <select name="role" required>
+                <option value="student">学生</option>
+                <option value="teacher">教职工</option>
+            </select>
+        </div>
+        <div class="form-item" style="text-align: center;">
+            <button type="submit" class="btn btn-success">完成注册</button>
+        </div>
+        <div class="tip" th:text="${msg}"></div>
+    </form>
+    <div class="nav">
+        <a th:href="@{/}">返回登录页面</a>
+    </div>
+</div>
+</body>
+</html>

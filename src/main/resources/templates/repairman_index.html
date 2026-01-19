@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>维修人员工作台</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box">
+    <div class="title">维修人员工作台 - [[${session.account}]]</div>
+    <div class="nav">
+        <a th:href="@{/changePwd}">修改个人密码</a>
+        <a th:href="@{/logout}">安全退出系统</a>
+    </div>
+    <h3 style="text-align: center;margin:10px 0;">待处理报修工单</h3>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>报修单号</th>
+            <th>报修人账号</th>
+            <th>报修楼宇</th>
+            <th>故障类型</th>
+            <th>故障位置</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order:${orderList}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.sno}"></td>
+            <td th:text="${order.buildingName}"></td>
+            <td th:text="${order.faultType}"></td>
+            <td th:text="${order.faultPosition}"></td>
+            <td><a th:href="@{/repairman/toUpdate(id=${order.id})}" class="btn" style="padding:5px 10px;">处理工单</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

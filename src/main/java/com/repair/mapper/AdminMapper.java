@@ -1,0 +1,8 @@
+package com.repair.mapper;
+import com.repair.entity.Admin;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface AdminMapper {
+    Admin login(String workId);
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户信息管理</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box">
+    <div class="title">用户信息管理</div>
+    <div class="nav">
+        <a th:href="@{/admin/index}">返回管理主页</a>
+        <a th:href="@{/logout}">退出系统</a>
+    </div>
+    <form th:action="@{/admin/addUser}" method="post" style="margin:20px 0;">
+        <div class="form-item">
+            <label>用户账号：</label>
+            <input type="text" name="sno" required placeholder="请输入账号">
+        </div>
+        <div class="form-item">
+            <label>用户姓名：</label>
+            <input type="text" name="name" required placeholder="请输入姓名">
+        </div>
+        <div class="form-item">
+            <label>用户密码：</label>
+            <input type="password" name="password" required placeholder="请输入密码">
+        </div>
+        <div class="form-item">
+            <label>用户角色：</label>
+            <select name="role" required>
+                <option value="student">学生</option>
+                <option value="teacher">教职工</option>
+            </select>
+        </div>
+        <div class="form-item" style="text-align: center;">
+            <button type="submit" class="btn btn-success">添加用户</button>
+        </div>
+    </form>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>用户账号</th>
+            <th>用户姓名</th>
+            <th>用户角色</th>
+            <th>账号状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user:${userList}">
+            <td th:text="${user.sno}"></td>
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.role}"></td>
+            <td th:text="${user.status==1?'正常':'禁用'}"></td>
+            <td>
+                <a th:href="@{/admin/resetUserPwd(sno=${user.sno})}" class="btn" style="padding:5px 8px;">重置密码</a>
+                <a th:href="@{/admin/deleteUser(sno=${user.sno})}" class="btn btn-success" style="padding:5px 8px;">删除</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

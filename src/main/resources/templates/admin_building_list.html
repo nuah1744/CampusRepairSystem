@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>楼宇信息管理</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box">
+    <div class="title">楼宇信息管理</div>
+    <div class="nav">
+        <a th:href="@{/admin/index}">返回管理主页</a>
+        <a th:href="@{/logout}">退出系统</a>
+    </div>
+    <form th:action="@{/admin/addBuilding}" method="post" style="margin:20px 0;">
+        <div class="form-item">
+            <label>楼宇名称：</label>
+            <input type="text" name="buildingName" required placeholder="例如：1号教学楼">
+        </div>
+        <div class="form-item" style="text-align: center;">
+            <button type="submit" class="btn btn-success">添加楼宇</button>
+        </div>
+    </form>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>序号</th>
+            <th>楼宇名称</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="building,stat:${buildingList}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${building.buildingName}"></td>
+            <td>
+                <a th:href="@{/admin/deleteBuilding(id=${building.id})}" class="btn btn-success" style="padding:5px 8px;">删除</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

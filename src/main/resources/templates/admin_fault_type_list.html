@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>故障类型管理</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box">
+    <div class="title">故障类型信息管理</div>
+    <div class="nav">
+        <a th:href="@{/admin/index}">返回管理主页</a>
+        <a th:href="@{/logout}">退出系统</a>
+    </div>
+    <form th:action="@{/admin/addFaultType}" method="post" style="margin:20px 0;">
+        <div class="form-item">
+            <label>故障类型：</label>
+            <input type="text" name="typeName" required placeholder="例如：水电故障">
+        </div>
+        <div class="form-item" style="text-align: center;">
+            <button type="submit" class="btn btn-success">添加故障类型</button>
+        </div>
+    </form>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>序号</th>
+            <th>故障类型</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="fault,stat:${faultTypeList}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${fault.typeName}"></td>
+            <td>
+                <a th:href="@{/admin/deleteFaultType(id=${fault.id})}" class="btn btn-success" style="padding:5px 8px;">删除</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

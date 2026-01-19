@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户主页</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box">
+    <div class="title">欢迎您 - [[${session.role}]]：[[${session.account}]]</div>
+    <div class="nav">
+        <a th:href="@{/user/addOrder}">提交报修申请</a>
+        <a th:href="@{/changePwd}">修改个人密码</a>
+        <a th:href="@{/logout}">安全退出系统</a>
+    </div>
+    <h3 style="text-align: center;margin:10px 0;">我的报修记录</h3>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>报修单号</th>
+            <th>报修楼宇</th>
+            <th>故障类型</th>
+            <th>故障位置</th>
+            <th>处理状态</th>
+            <th>报修时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order:${orderList}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.buildingName}"></td>
+            <td th:text="${order.faultType}"></td>
+            <td th:text="${order.faultPosition}"></td>
+            <td th:text="${order.repairResult}"></td>
+            <td th:text="${order.createTime}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>处理报修工单</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="box" style="width:700px;">
+    <div class="title">处理报修工单 #[[${order.id}]]</div>
+    <form th:action="@{/repairman/updateOrder}" method="post">
+        <input type="hidden" name="id" th:value="${order.id}">
+        <div class="form-item">
+            <label>报修楼宇：</label>
+            <input type="text" th:value="${order.buildingName}" disabled style="background:#f5f5f5;">
+        </div>
+        <div class="form-item">
+            <label>故障类型：</label>
+            <input type="text" th:value="${order.faultType}" disabled style="background:#f5f5f5;">
+        </div>
+        <div class="form-item">
+            <label>故障位置：</label>
+            <input type="text" th:value="${order.faultPosition}" disabled style="background:#f5f5f5;">
+        </div>
+        <div class="form-item">
+            <label>故障描述：</label>
+            <textarea disabled style="background:#f5f5f5;" th:text="${order.faultDesc}"></textarea>
+        </div>
+        <div class="form-item">
+            <label>维修详情：</label>
+            <textarea name="repairContent" required placeholder="请填写维修处理的详细情况"></textarea>
+        </div>
+        <div class="form-item" style="text-align: center;">
+            <button type="submit" class="btn btn-success">提交维修结果</button>
+        </div>
+    </form>
+    <div class="nav">
+        <a th:href="@{/repairman/index}">返回工作台</a>
+    </div>
+</div>
+</body>
+</html>
